@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEC 18-19 LANG - FOOD MONSTER + POPULATION + LIGA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02010a;color:#fff;font-family:Arial;padding:12px}
+h1{text-align:center;font-size:22px}h1 span{color:#00ff00}
+.nav{display:flex;gap:6px}.nav button{flex:1;padding:12px;border-radius:12px;border:0;font-weight:bold;cursor:pointer;background:#1a1a3a;color:#fff}.nav button.active{background:#00ff00;color:#000}
+.card{background:#111133cc;border:2px solid #00ff00;border-radius:16px;padding:14px;margin:10px 0}
+button{padding:12px;border-radius:10px;border:0;font-weight:bold;cursor:pointer;background:#00ff00;color:#000;margin:4px}
+.b2{background:#ffd600}.b3{background:#ff2d78;color:#fff}
+.hidden{display:none}
+#actor{font-size:70px;text-align:center;animation:float 1.5s infinite}@keyframes float{50%{transform:translateY(-10px)}}
+#speech{background:#fff;color:#000;border-radius:12px;padding:10px;text-align:center;font-weight:bold;margin:8px 0}
+.bar{height:14px;background:#333;border-radius:20px;overflow:hidden}.fill{height:100%;background:#00ff00;transition:.3s}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bin{padding:16px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer}
+</style></head><body>
+<h1>📅 DEC 18-19 LANG<br><span>FOOD MONSTER + POPULATION + LIGA</span></h1>
+<p style="text-align:center;font-size:12px">Wag na past. Dec 18 at 19 lang. 3 games lang.</p>
+
+<div style="text-align:center">
+<button onclick="speak('Dec 18 and 19 lang! Food Monster, Population, Liga!')">🔊 AI VOICE</button>
+<button class="b2" onclick="toggleVR()">🥽 VR</button>
+<button onclick="toggleMusic()">🎵 MUSIC</button>
+</div>
+<div id="actor">👹🌍🏆</div>
+<div id="speech">Hi Lodi! Dec 18-19 lang tayo! Pili ka: Food Monster, Population, o Liga!</div>
+
+<div class="nav">
+<button class="active" onclick="show('food',this)">👹 DEC 18: FOOD MONSTER</button>
+<button onclick="show('pop',this)">🌍 DEC 19: POPULATION</button>
+<button onclick="show('liga',this)">🏆 DEC 19: LIGA</button>
+</div>
+
+<!-- FOOD - DEC 18 -->
+<div id="food" class="page">
+<div class="card"><h2>👹 DEC 18 - FOOD MONSTER - REDUCE REUSE RECYCLE</h2>
+<p style="font-size:13px;line-height:1.6">Kwento: May nagtapon ng pagkain sa kalsada, nalungkot monster, naging Food Monster, kumakain ng tao pag maraming basura. Sakop planeta, walang buhay natira kundi sya. Ikaw lang makakaligtas sa Mother Earth!</p>
+<p style="text-align:center;font-size:40px" id="foodEmoji">🍌</p>
+<p style="text-align:center;font-weight:bold" id="foodName">BANANA PEEL</p>
+<p style="text-align:center">Earth: <span id="earth">100</span>% | Life: <span id="life">5</span> | Score: <span id="score">0</span> | Oras: <span id="sec">10</span>s</p>
+<div class="bar"><div class="fill" id="timerFill" style="width:100%"></div></div>
+<div class="bins" style="margin-top:10px">
+<div class="bin" style="background:#00d68f;color:#000" onclick="throwFood('BIO')">🍃 BIODEGRADABLE<br><span style="font-size:11px">Nabubulok</span></div>
+<div class="bin" style="background:#ff2d78" onclick="throwFood('NONBIO')">🥤 NON-BIO<br><span style="font-size:11px">Hindi Nabubulok</span></div>
+<div class="bin" style="background:#00c2ff" onclick="throwFood('REDUCE')">♻️ REDUCE<br><span style="font-size:11px">Bawasan</span></div>
+<div class="bin" style="background:#ffd600;color:#000" onclick="throwFood('REUSE')">🔁 REUSE<br><span style="font-size:11px">Gamitin Ulit</span></div>
+</div>
+<p id="foodMsg" style="text-align:center">10 seconds ka lang! Tama = Lumiit monster. Mali = Kakainin ka!</p>
+<button onclick="startFood()" style="width:100%">🔄 RESTART FOOD MONSTER</button>
+</div></div>
+
+<!-- POP - DEC 19 -->
+<div id="pop" class="page hidden">
+<div class="card"><h2>🌍 DEC 19 - POPULATION 2000-2026</h2>
+<p>Galawin mo slider:</p>
+<input type="range" min="2000" max="2026" value="2026" oninput="updatePop(this.value)">
+<p style="text-align:center;font-size:28px">YEAR: <span id="popYear">2026</span></p>
+<p id="popInfo" style="font-size:14px;line-height:1.7"></p>
+<div class="bar"><div class="fill" id="popBar" style="width:100%"></div></div>
+<p style="font-size:13px"><b>Population:</b> 2000: 6.1B → 2026: 8.2B. Dumami 2.1B tao.<br><b>Jobs:</b> Marami nawalan sa factory, pero mas marami nagkaroon sa AI, games, content.<br><b>Critical Thinking:</b> Humina yung umaasa lang sa AI, gumaling yung marunong gumamit ng AI ng tama.<br><b>AI Games:</b> 18% gumagamit, 3% lang kumikita ng malaki. Yung nagpu-publish ng realistic 2D, 3D, VR na parang totoo.</p>
+</div></div>
+
+<!-- LIGA - DEC 19 -->
+<div id="liga" class="page hidden">
+<div class="card"><h2>🏆 DEC 19 - PHILIPPINES, ASIA, WORLD + LIGA</h2>
+<p style="font-size:14px;line-height:1.8">
+<b>🇵🇭 PHILIPPINES:</b> 2000: 77M → 2026: 115M. Payag AI kumita, basta may utak + AI help. Bayad: ₱500 - ₱50,000 per game.<br><br>
+<b>🌏 ASIA:</b> Japan, Korea, China, India. 28% gumagamit, 6% kumikita. Magaling sa 3D, anime, VR.<br><br>
+<b>🌍 WORLD:</b> USA, Europe. 30% gumagamit, 5% kumikita. Sa Europe, kailangan may label na AI. Sa US, payag basta may edit.<br><br>
+<b>🏆 LIGA NATIN:</b> PH Liga, Asia Liga, World Liga. Rules: Bawal pure AI lang. Kailangan may utak + pinaghirapan. Yun may malaking bayad.<br><br>
+<b>FORMULA:</b> Walang utak = walang pera. Utak + AI help + pinaghirapan = malaki bayad. Hindi gamed yun, trabaho yun. Pure AI copy-paste lang = gamed, bawal.<br><br>
+<b>KUNG WALANG AI, WALANG GAMES, WALANG BUHAY.</b> Kung may AI, may trabaho, may games, may pagkain, may buhay. Pag tamad, may AI tutulong.
+</p>
+<button onclick="speak('Philippines, Asia, World, Liga! Utak plus AI help equals may pera!')">🔊 AI VOICE: LIGA</button>
+</div></div>
+
+<script>
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;speechSynthesis.speak(u);document.getElementById('speech').innerText=t}
+let actx, musicOn=false, mt;function tone(f){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();let o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g).connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.3);o.stop(actx.currentTime+.3)}catch(e){}}
+function toggleVR(){document.body.style.transform=document.body.style.transform?'':'perspective(900px) rotateY(8deg)';speak('VR mode on!')}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){mt=setInterval(()=>tone(Math.random()*600+200),400)}else clearInterval(mt)}
+// FOOD GAME DEC 18
+let items=[{e:'🍌',n:'BANANA PEEL',t:'BIO'},{e:'🥤',n:'PLASTIC BOTTLE',t:'NONBIO'},{e:'🍚',n:'KANIN LEFTOVER',t:'BIO'},{e:'🥡',n:'STYROFOAM',t:'NONBIO'},{e:'🍎',n:'APPLE CORE',t:'BIO'},{e:'🥫',n:'LATA',t:'NONBIO'}];
+let idx=0, earth=100, life=5, score=0, sec=10, timer;
+function startFood(){earth=100;life=5;score=0;idx=0;clearInterval(timer);startTimer();updateFood()}
+function startTimer(){clearInterval(timer);sec=10;timer=setInterval(()=>{sec--;updateFood();if(sec<=0){wrongFood('NAUBOS ORAS!')}},1000)}
+function updateFood(){document.getElementById('earth').innerText=earth;document.getElementById('life').innerText=life;document.getElementById('score').innerText=score;document.getElementById('sec').innerText=sec;document.getElementById('timerFill').style.width=(sec*10)+'%';let it=items[idx];document.getElementById('foodEmoji').innerText=it.e;document.getElementById('foodName').innerText=it.n}
+function wrongFood(r){life--;earth-=15;document.getElementById('foodMsg').innerText='❌ '+r+' Kinain ng monster! -1 Life!';tone(120);if(life<=0){alert('GAME OVER! Kinain na ng Food Monster planeta!');startFood();return}idx=(idx+1)%items.length;startTimer();updateFood()}
+function throwFood(c){let it=items[idx];let ok=(c==it.t)||(c=='REDUCE'&&it.t=='NONBIO')||(c=='REUSE'&&it.t=='NONBIO');if(c==it.t||ok){score+=100;earth=Math.min(100,earth+5);document.getElementById('foodMsg').innerText='✅ TAMA! '+it.n+' = '+it.t+'! +100! Lumiit monster!';tone(800);speak('Tama! Save Earth!');idx=(idx+1)%items.length;startTimer();updateFood();if(score>=500){alert('PANALO! Naligtas mo Mother Earth! No monster sa paligid!');startFood()}}else wrongFood('MALI TAPON!')}
+startFood();
+// POP DEC 19
+let popData={2000:'2000: 6.1B tao, walang AI, puro manual, malakas critical thinking.',2010:'2010: 7.0B, mobile games, nagkaroon ng Unity jobs.',2020:'2020: 7.8B, pandemic, marami nawalan trabaho sa labas, lumipat sa AI at games.',2026:'2026 NGAYON: 8.2B, 22% PH gumagamit ng AI tools, 4% kumikita. Yung kumikita, yung nagpu-publish ng realistic 2D, 3D, VR na parang totoo.'};
+function updatePop(y){let d=popData[y]||popData[2026];document.getElementById('popYear').innerText=y;document.getElementById('popInfo').innerText=d;document.getElementById('popBar').style.width=(70+(y-2000))+ '%'}
+updatePop(2026);
+</script></body></html>
